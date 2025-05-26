@@ -2,14 +2,16 @@
 # Hours worked over 40 are paid time and a half.
 
 hrs = input("Enter Hours:")
-h = float(hrs)
 rate = input("Enter Rate:")
-r = float(rate)
-oth = h - 40
-otr = r * 1.5
-gotp = oth * otr
-
-if h <= 40:
-	print(h * r)
-else:
-	print(gotp + 40 * r)
+try:
+    r = float(rate)
+    h = float(hrs)
+    oth = h - 40
+    otr = r * 1.5
+    gotp = oth * otr
+    if h <= 40:
+        print(h * r)
+    else:
+        print(gotp + 40 * r)
+except:
+    print('Please enter a number.')
