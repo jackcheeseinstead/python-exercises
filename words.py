@@ -11,8 +11,8 @@ args = parser.parse_args()
 with open(args.file) as f:
     if args.verbose:
         print(f"Opening {f}...")
-    file = f.read()
-    t = file.split()
+    text = f.read()
+    t = text.split()
     dictionary = dict()
     for word in t:
         dictionary[word] = True
