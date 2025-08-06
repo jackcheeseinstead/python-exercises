@@ -11,13 +11,9 @@ args = parser.parse_args()
 fileHandle = open(args.file)
 file = fileHandle.read()
 t = file.split()
-count = 0
 dictionary = dict()
-dictionary[file] = True
-while count < len(t):
-    for word in t:
-        dictionary[word] = True
-        count = count + 1
+for word in t:
+    dictionary[word] = True
 if args.verbose == True:
     print(f"opening {fileHandle}")
     print(t)
