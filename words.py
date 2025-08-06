@@ -9,13 +9,17 @@ parser.add_argument('-v', '--verbose', action='store_true')
 args = parser.parse_args()
 
 fileHandle = open(args.file)
+if args.verbose:
+    print(f"Opening {fileHandle}...")
 file = fileHandle.read()
 t = file.split()
 dictionary = dict()
 for word in t:
     dictionary[word] = True
-if args.verbose == True:
-    print(f"opening {fileHandle}")
-    print(t)
-    print(dictionary)
-print(args.word in dictionary)
+    if args.verbose:
+        print(f"Adding {word} to dictionary...")
+if args.word in dictionary:
+    print(f"{args.word} is in the dictionary.")
+else:
+    print(f"{args.word} is not in the dictionary.")
+
